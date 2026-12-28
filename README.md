@@ -1,58 +1,120 @@
-# Retail Sales Automation
+# Retail Sales Automation & Power BI Dashboard
 
-## Overview
+An end-to-end retail sales analytics project combining Python-based data processing, Excel reporting, and interactive Power BI dashboards.
 
-Retail Sales Automation is a Python-based data analysis and reporting project built using the Global Superstore dataset. It automates repetitive steps involved in processing sales data, from loading and cleaning raw files to validating data, analyzing business performance, and generating a formatted Excel report.
+The project uses the Global Superstore dataset to clean and validate transaction data, analyze business performance, and present findings through visual reports.
 
-The project was also an opportunity to practice Python project structure, Git and GitHub, virtual environments, dependency management, and automated testing.
+## Project Overview
 
-## Features
+The project started as a Python automation workflow and was later extended with Power BI to make the analysis more interactive and accessible.
 
-1. **Data loading:** Loads and combines supported CSV and Excel files from the raw data folder.
-2. **Data cleaning:** Standardizes column names, trims text values, converts dates, and handles numeric data types.
-3. **Data validation:** Checks required columns, missing values, duplicate records, and potential data quality issues.
-4. **Sales analysis:** Calculates key performance indicators and analyzes sales and profit by category, region, segment, year, discount band, and shipping mode.
-5. **Product analysis:** Identifies top performing and least profitable products and analyzes customer performance.
-6. **Excel reporting:** Generates a formatted workbook with a dashboard, summary metrics, analysis sheets, and charts.
-7. **Logging and error handling:** Records execution progress and errors in a log file.
-8. **Automated testing:** Uses pytest to test cleaning, validation, and sales analysis calculations.
+The workflow:
+
+1. Load raw retail sales data using Python.
+2. Clean and validate the dataset.
+3. Export the cleaned transaction data to CSV.
+4. Generate an Excel sales report.
+5. Import the cleaned data into Power BI.
+6. Analyze sales and profitability through interactive dashboards.
 
 ## Technologies Used
 
-Python, Pandas, OpenPyXL, pytest, Git, and GitHub.
+- **Python:** Pandas, OpenPyXL
+- **Data Visualization:** Microsoft Power BI
+- **Reporting:** Excel
+- **DAX:** Measures and business KPIs
+- **Testing:** Pytest
+- **Version Control:** Git and GitHub
 
-## Project Structure
+## Python Automation
 
-```text
-Retail-Sales_Automation/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── reports/
-├── src/
-│   ├── loader.py
-│   ├── cleaner.py
-│   ├── validator.py
-│   ├── analyzer.py
-│   ├── exporter.py
-│   ├── logger.py
-│   └── main.py
-├── tests/
-│   ├── test_cleaner.py
-│   ├── test_validator.py
-│   └── test_analyzer.py
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+The Python application follows a modular pipeline:
+
+`DataLoader → DataCleaner → DataValidator → SalesAnalyzer → ExcelExporter / CSVExporter`
+
+### Features
+
+- Loads CSV and Excel files.
+- Standardizes column names and data types.
+- Handles missing values and duplicate records.
+- Validates data quality.
+- Calculates sales and profitability metrics.
+- Generates formatted Excel reports.
+- Exports cleaned transaction-level data for Power BI.
+- Includes logging, error handling, and automated tests.
+
+### Generated Outputs
+
+- `sales_report.xlsx` — Excel report with metrics, analysis sheets, and charts.
+- `superstore_cleaned.csv` — cleaned dataset used by Power BI.
+- `automation.log` — execution log.
+
+## Power BI Dashboard
+
+The Power BI report contains two pages, designed to explore overall sales performance and product profitability.
+
+### 1. Sales Overview
+
+![Sales Overview](screenshots/sales-overview.png)
+
+Includes:
+
+- Total Sales, Total Profit, Profit Margin, Total Orders, Units Sold, and Average Order Value.
+- Monthly sales trends from 2011 to 2014.
+- Sales by region, category, and customer segment.
+- Top 10 products by sales.
+- Interactive Year, Region, and Category filters.
+
+### 2. Product Performance & Profitability
+
+![Product Performance and Profitability](screenshots/product-performance.png)
+
+Includes:
+
+- Profit by sub-category.
+- Profit by category.
+- Profit margin by category.
+- Profit by region.
+- 10 biggest loss-making products.
+
+### Key DAX Measures
+
+The report uses DAX measures to calculate its main business metrics:
+
+- Total Sales
+- Total Profit
+- Total Quantity
+- Total Orders
+- Profit Margin
+- Average Order Value
+
+## Key Findings
+
+Based on the Global Superstore dataset:
+
+| Metric | Result |
+|---|---:|
+| Records processed | 51,290 |
+| Total Sales | $12.64M |
+| Total Profit | $1.47M |
+| Total Quantity | 178,312 |
+| Average Order Value | $505.01 |
+| Profit Margin | 11.61% |
+
+Additional findings:
+
+- Annual sales increased consistently between 2011 and 2014.
+- Technology generated the highest overall profit among the three categories.
+- Office Supplies had the highest profit margin among the categories.
+- The Central region recorded the highest sales.
 
 ## Dataset
 
-The project uses the Global Superstore dataset from Kaggle.
+The project uses the Global Superstore dataset.
 
-Dataset source: https://www.kaggle.com/datasets/fatihilhan/global-superstore-dataset
+Source: [Global Superstore Dataset – Kaggle](https://www.kaggle.com/datasets/fatihilhan/global-superstore-dataset)
 
-The raw dataset is not included in the repository. Download the dataset, place the CSV file in `data/raw/`, and ensure the filename and format are supported by the loader.
+The raw dataset is not included in this repository.
 
 ## How to Run
 
@@ -63,12 +125,15 @@ git clone https://github.com/Akazizu1/Retail-Sales_Automation.git
 cd Retail-Sales_Automation
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment
 
-On Windows:
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
 
 ```powershell
-python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
@@ -80,15 +145,19 @@ pip install -r requirements.txt
 
 ### 4. Add the dataset
 
-Place the downloaded CSV file in `data/raw/`.
+Place the downloaded dataset in:
 
-### 5. Run the automation
+```text
+data/raw/
+```
 
-From the project root:
+### 5. Run the Python automation
 
 ```bash
 python src/main.py
 ```
+
+The application processes the data and generates the Excel report and cleaned CSV file.
 
 ### 6. Run automated tests
 
@@ -96,46 +165,58 @@ python src/main.py
 python -m pytest tests/ -v
 ```
 
-## Sample Results
+### 7. Open the Power BI report
 
-The following results were obtained from the dataset during a successful execution.
+Open `powerbi/retail_sales_polished.pbix` using Power BI Desktop.
 
-| Metric | Result |
-|---|---:|
-| Records processed | 51,290 |
-| Total sales | 12,642,905.00 |
-| Total profit | 1,467,457.29 |
-| Total quantity | 178,312 |
-| Average order value | 505.01 |
-| Profit margin | 11.61% |
+The report uses the cleaned CSV generated by the Python pipeline. If necessary, update the data source path in Power BI to point to your local `data/processed/superstore_cleaned.csv` file.
 
-The analysis also showed that annual sales increased from approximately 2.26 million in 2011 to 4.30 million in 2014. Higher discount bands were associated with negative aggregate profit in this dataset.
+## Project Structure
 
-## Output Files
-
-The automation generates the following files in `data/reports/`:
-
-1. `sales_report.xlsx`: An Excel workbook containing dashboard metrics, charts, and detailed analysis sheets.
-2. `automation.log`: A log of execution progress and any errors encountered.
-
-Generated reports and raw data are excluded from version control through `.gitignore`.
-
-## Testing
-
-The project includes 14 automated tests covering data cleaning, data validation, and core sales analysis calculations. All 14 tests passed during the latest test run.
+```text
+Retail-Sales_Automation/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── reports/
+│
+├── src/
+│   ├── loader.py
+│   ├── cleaner.py
+│   ├── validator.py
+│   ├── analyzer.py
+│   ├── exporter.py
+│   ├── csv_exporter.py
+│   ├── logger.py
+│   └── main.py
+│
+├── tests/
+│
+├── powerbi/
+│   └── retail_sales_polished.pbix
+│
+├── screenshots/
+│   ├── sales-overview.png
+│   └── product-performance.png
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## What I Learned
 
-Through this project, I gained practical experience with:
+Through this project, I gained practical experience in:
 
-1. Structuring a Python project into reusable modules.
-2. Using Pandas to clean, validate, and analyze data.
-3. Generating formatted Excel reports with charts.
-4. Managing a Python virtual environment and recording dependencies in `requirements.txt` using `pip freeze`.
-5. Using Git and GitHub to track project changes.
-6. Writing automated tests with pytest.
-7. Implementing logging and error handling in a data processing workflow.
+- Building modular Python data processing workflows.
+- Cleaning, validating, and analyzing retail datasets.
+- Exporting processed data between different tools.
+- Creating interactive Power BI dashboards.
+- Writing DAX measures for business KPIs.
+- Analyzing sales trends and product profitability.
+- Using Git, GitHub, and pytest in a project workflow.
 
 ## Future Improvements
 
-Potential improvements include adding more robust input handling, expanding test coverage, and supporting additional report formats.
+Potential improvements include expanding automated test coverage, adding more data sources, and further developing the dashboard's analytical capabilities.
