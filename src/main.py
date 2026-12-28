@@ -6,6 +6,7 @@ from cleaner import DataCleaner
 from validator import DataValidator
 from analyzer import SalesAnalyzer
 from exporter import ExcelExporter
+from csv_exporter import CSVExporter
 from logger import setup_logger
 
 
@@ -14,6 +15,7 @@ def main():
     # Project paths
     project_folder = Path(__file__).resolve().parent.parent
     data_folder = project_folder / "data" / "raw"
+    processed_folder = project_folder / "data" / "processed"
     reports_folder = project_folder / "data" / "reports"
 
     logger = setup_logger(reports_folder)
@@ -67,6 +69,25 @@ def main():
             logger.info("No validation warnings found.")
 
         # -----------------------------
+        # Export cleaned dataset
+        # -----------------------------
+
+        if not errors:
+
+            csv_exporter = CSVExporter(processed_folder)
+            csv_file = csv_exporter.export_data(clean_df)
+
+            logger.info(
+                "Cleaned dataset exported: %s",
+                csv_file
+            )
+
+        else:
+            logger.warning(
+                "Cleaned dataset not exported due to validation errors."
+            )
+
+        # -----------------------------
         # Analyze data
         # -----------------------------
 
@@ -77,17 +98,19 @@ def main():
         logger.info("Total Sales: %.2f", analyzer.total_sales())
         logger.info("Total Profit: %.2f", analyzer.total_profit())
         logger.info("Total Quantity: %s", analyzer.total_quantity())
+
         logger.info(
             "Average Order Value: %.2f",
             analyzer.average_order_value()
         )
+
         logger.info(
             "Profit Margin: %.2f%%",
             analyzer.profit_margin()
         )
 
         # -----------------------------
-        # Export report
+        # Export Excel report
         # -----------------------------
 
         exporter = ExcelExporter(reports_folder)
